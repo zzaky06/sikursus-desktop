@@ -28,6 +28,7 @@ C:\Users\ASUS TUF GAMING\Documents\sikursus-desktop\src\main\java\model\Peserta.
 C:\Users\ASUS TUF GAMING\Documents\sikursus-desktop\src\main\java\model\User.java
 C:\Users\ASUS TUF GAMING\Documents\sikursus-desktop\src\main\java\report\ReportCompiler.java
 C:\Users\ASUS TUF GAMING\Documents\sikursus-desktop\src\main\java\report\ReportService.java
+C:\Users\ASUS TUF GAMING\Documents\sikursus-desktop\src\main\java\util\GenHash.java
 C:\Users\ASUS TUF GAMING\Documents\sikursus-desktop\src\main\java\util\LookupItem.java
 C:\Users\ASUS TUF GAMING\Documents\sikursus-desktop\src\main\java\util\PasswordUtil.java
 C:\Users\ASUS TUF GAMING\Documents\sikursus-desktop\src\main\java\util\UserSeeder.java
@@ -44,6 +45,7 @@ C:\Users\ASUS TUF GAMING\Documents\sikursus-desktop\src\main\java\view\LoginFram
 C:\Users\ASUS TUF GAMING\Documents\sikursus-desktop\src\main\java\view\PembayaranFrame.java
 C:\Users\ASUS TUF GAMING\Documents\sikursus-desktop\src\main\java\view\PendaftaranFrame.java
 C:\Users\ASUS TUF GAMING\Documents\sikursus-desktop\src\main\java\view\PesertaFrame.java
+C:\Users\ASUS TUF GAMING\Documents\sikursus-desktop\src\main\java\view\ProfilSayaFrame.java
 C:\Users\ASUS TUF GAMING\Documents\sikursus-desktop\src\main\java\view\txtHasil.java
 C:\Users\ASUS TUF GAMING\Documents\sikursus-desktop\src\main\java\view\UserFrame.java
 C:\Users\ASUS TUF GAMING\Documents\sikursus-desktop\src\main\java\view\ViewUtil.java

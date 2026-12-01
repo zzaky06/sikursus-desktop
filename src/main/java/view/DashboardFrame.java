@@ -10,6 +10,7 @@ import javax.swing.border.EmptyBorder;
 import model.User;
 import report.ReportService;
 import util.UserSession;
+import util.PasswordUtil;
 import util.WindowManager;
 
 public class DashboardFrame extends JFrame {
@@ -395,7 +396,29 @@ public class DashboardFrame extends JFrame {
         profile.add(lblUser);
         profile.add(Box.createVerticalStrut(4));
         profile.add(lblRole);
+        
+               profile.add(Box.createVerticalStrut(8));
 
+        JButton btnProfil = new JButton("Profil Saya");
+
+        btnProfil.setFont(new Font("Segoe UI", Font.BOLD, 11));
+        btnProfil.setForeground(WHITE);
+        btnProfil.setBackground(BLUE);
+        btnProfil.setOpaque(true);
+        btnProfil.setFocusPainted(false);
+        btnProfil.setBorderPainted(false);
+        btnProfil.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnProfil.setAlignmentX(Component.RIGHT_ALIGNMENT);
+
+        btnProfil.addActionListener(e ->
+            WindowManager.open(
+                ProfilSayaFrame.class,
+                ProfilSayaFrame::new
+            )
+        );
+
+        profile.add(btnProfil);
+        
         header.add(headerLeft, BorderLayout.WEST);
         header.add(profile, BorderLayout.EAST);
 

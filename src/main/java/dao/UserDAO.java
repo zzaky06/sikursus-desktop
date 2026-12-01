@@ -65,4 +65,44 @@ public class UserDAO {
             ps.setInt(1, id); return ps.executeUpdate() > 0;
         }
     }
+
+    // ===== FITUR BARU: PROFIL SAYA =====
+
+    public User findById(int idUser) throws SQLException {
+        String sql = "SELECT id_user,username,role,aktif,nama_lengkap,email,no_hp,foto FROM users WHERE id_user=?";
+        try (Connection c = Database.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setInt(1, idUser);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return new User(rs.getInt("id_user"), rs.getString("username"),
+                            rs.getString("role"), rs.getBoolean("aktif"),
+                            rs.getString("nama_lengkap"), rs.getString("email"),
+                            rs.getString("no_hp"), rs.getString("foto"));
+                }
+            }
+        }
+        return null;
+    }
+
+    public boolean updateProfile(int idUser, String nama, String email, String noHp, String foto) throws SQLException {
+        String sql = "UPDATE users SET nama_lengkap=?, email=?, no_hp=?, foto=? WHERE id_user=?";
+        try (Connection c = Database.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, nama);
+            ps.setString(2, email);
+            ps.setString(3, noHp);
+            ps.setString(4, foto);
+            ps.setInt(5, idUser);
+            return ps.executeUpdate() > 0;
+        }
+    }
+
+    public String getPasswordHash(int idUser) throws SQLException {
+        try (Connection c = Database.getConnection();
+             PreparedStatement ps = c.prepareStatement("SELECT password_hash FROM users WHERE id_user=?")) {
+            ps.setInt(1, idUser);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? rs.getString(1) : null;
+            }
+        }
+    }
 }
