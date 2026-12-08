@@ -1,4 +1,3 @@
-
 package report;
 
 import config.Database;
@@ -97,6 +96,24 @@ public final class ReportService {
         show(
             parent,
             "laporan_pembayaran_terpilih",
+            params
+        );
+    }
+
+    // ==========================================
+    // 5B. KUITANSI PEMBAYARAN  // BARU
+    // ==========================================
+
+    public static void showKuitansi(
+            Component parent, int idPembayaran) {
+
+        Map<String, Object> params = new HashMap<>();
+
+        params.put("P_ID_PEMBAYARAN", idPembayaran);
+
+        show(
+            parent,
+            "kuitansi_pembayaran",
             params
         );
     }

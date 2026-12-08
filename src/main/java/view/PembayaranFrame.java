@@ -1,4 +1,3 @@
-
 package view;
 
 import dao.PembayaranDAO;
@@ -14,6 +13,7 @@ import javax.swing.table.DefaultTableCellRenderer;
 import model.Pembayaran;
 import report.ReportService;
 import util.LookupItem;
+import util.TableUtil; // BARU
 import util.Validation;
 
 public class PembayaranFrame extends JFrame {
@@ -166,11 +166,18 @@ public class PembayaranFrame extends JFrame {
             "Cetak Semua", new Color(124, 58, 237), WHITE
         );
 
+        // BARU: tombol Cetak Kuitansi
+        JButton kuitansi = createButton(
+            "Cetak Kuitansi", new Color(234, 88, 12), WHITE
+        );
+        kuitansi.setPreferredSize(new Dimension(135, 37));
+
         JPanel actions = new JPanel(new FlowLayout(
             FlowLayout.RIGHT, 8, 0
         ));
         actions.setBackground(WHITE);
 
+        actions.add(kuitansi); // BARU
         actions.add(semua);
         actions.add(reset);
         actions.add(hapus);
@@ -187,6 +194,8 @@ public class PembayaranFrame extends JFrame {
         ubah.addActionListener(e -> update());
         hapus.addActionListener(e -> delete());
         reset.addActionListener(e -> clear());
+
+        kuitansi.addActionListener(e -> printKuitansi()); // BARU
 
         semua.addActionListener(e ->
             ReportService.showPembayaranSemua(this)
@@ -278,6 +287,7 @@ public class PembayaranFrame extends JFrame {
         // TABLE
 
         styleTable();
+        TableUtil.enableSorting(table); // BARU: klik header kolom untuk sort
 
         JScrollPane scroll = new JScrollPane(table);
         scroll.setBorder(BorderFactory.createEmptyBorder());
@@ -350,6 +360,25 @@ public class PembayaranFrame extends JFrame {
                 JOptionPane.ERROR_MESSAGE
             );
         }
+    }
+
+    // ================= CETAK KUITANSI ================= // BARU
+
+    private void printKuitansi() {
+
+        if (selected <= 0) {
+
+            JOptionPane.showMessageDialog(
+                this,
+                "Pilih transaksi pembayaran di tabel terlebih dahulu.",
+                "Cetak Kuitansi",
+                JOptionPane.WARNING_MESSAGE
+            );
+
+            return;
+        }
+
+        ReportService.showKuitansi(this, selected);
     }
 
     // ================= COMPONENT HELPERS =================

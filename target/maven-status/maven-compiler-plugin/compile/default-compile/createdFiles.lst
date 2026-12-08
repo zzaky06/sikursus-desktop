@@ -40,11 +40,13 @@ id\ac\uinbukittinggi\sikursus\desktop\Main.class
 util\WindowManager.class
 dao\InstrukturDAO.class
 model\Pendaftaran.class
+util\TableUtil.class
 view\UserFrame$1.class
 app\UjiValidasi$1.class
 latihan\LatihanBiayaKursus.class
 dao\PesertaDAO.class
 view\PendaftaranFrame.class
+util\Terbilang.class
 dao\PembayaranDAO.class
 view\FormPendaftaranAwal$1.class
 view\PembayaranFrame.class
