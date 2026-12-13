@@ -117,6 +117,32 @@ public final class ReportService {
             params
         );
     }
+    
+        // ==========================================
+    // KEHADIRAN
+    // ==========================================
+
+    public static void showKehadiranSemua(Component parent) {
+        show(
+            parent,
+            "laporan_kehadiran_semua",
+            new HashMap<String, Object>()
+        );
+    }
+
+    public static void showKehadiranPeserta(
+            Component parent, int idPendaftaran) {
+
+        Map<String, Object> params = new HashMap<>();
+
+        params.put("P_ID_PENDAFTARAN", idPendaftaran);
+
+        show(
+            parent,
+            "laporan_kehadiran_peserta",
+            params
+        );
+    }
 
     // ==========================================
     // 6. LAPORAN PEMBAYARAN BERDASARKAN PERIODE

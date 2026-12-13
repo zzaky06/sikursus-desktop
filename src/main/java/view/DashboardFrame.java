@@ -176,9 +176,11 @@ public class DashboardFrame extends JFrame {
 
         JButton pendaftaran = createNavButton("Pendaftaran");
         JButton pembayaran = createNavButton("Pembayaran");
+        JButton kehadiran = createNavButton("Kehadiran");
 
         sidebar.add(pendaftaran);
         sidebar.add(pembayaran);
+        sidebar.add(kehadiran);
 
         sidebar.add(Box.createVerticalStrut(25));
 
@@ -287,6 +289,13 @@ public class DashboardFrame extends JFrame {
             WindowManager.open(
                 PembayaranFrame.class,
                 PembayaranFrame::new
+            )
+        );
+        
+        kehadiran.addActionListener(e ->
+            WindowManager.open(
+                KehadiranFrame.class,
+                KehadiranFrame::new
             )
         );
 
